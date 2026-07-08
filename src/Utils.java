@@ -26,4 +26,26 @@ public class Utils {
         
         return sum; // return the final sum
     }
+
+    /*
+    Algorithm for countOccurrences:
+    1. Check if the input array is null or empty. If it is, return 0.
+    2. Initialize a variable count to 0.
+    3. Loop through each element in the array
+    4. For each element, check if the element is equal to the target value
+    5. If it is equal, increment the count by 1
+    6. After the loop completes, return the count
+    */
+    public static int countOccurrences(int[] nums, int target) {
+        if (nums == null || nums.length == 0) {
+            return 0;
+        }
+        int count = 0;
+        for (int num : nums) {
+            if (num == target) {
+                count++;
+            }
+        }
+        return count;
+    }
 }

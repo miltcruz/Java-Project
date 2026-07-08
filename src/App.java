@@ -4,5 +4,15 @@ public class App {
         int sum = Utils.sumOfEvens(numbers);
 
         System.out.println("Sum of even numbers: " + sum);
+        System.out.println(Utils.countOccurrences(new int[]{2, 2, 2}, 2)); // Expected output: 3
+
+        // Additional test cases (empty array, null array, single element, negative numbers, all equal elements)
+        System.out.println(Utils.sumOfEvens(new int[]{})); // Expected output: 0
+        System.out.println(Utils.sumOfEvens(null)); // Expected output: 0
+        System.out.println(Utils.sumOfEvens(new int[]{-2, -4, -6})); // Expected output: -12
+        System.out.println(Utils.countOccurrences(new int[]{}, 1)); // Expected output: 0
+        System.out.println(Utils.countOccurrences(null, 1)); // Expected output: 0
+        System.out.println(Utils.countOccurrences(new int[]{5}, 5)); // Expected output: 1
+        System.out.println(Utils.countOccurrences(new int[]{3, 3, 3}, 3)); // Expected output: 3
     }
 }
