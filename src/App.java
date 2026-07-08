@@ -1,5 +1,6 @@
 public class App {
-    public static void main(String[] args) throws Exception {
+
+    public static void EdgeCases() {
         int[] numbers = {1, 2, 3, 4, 5, 6};
         int sum = Utils.sumOfEvens(numbers);
 
@@ -14,5 +15,22 @@ public class App {
         System.out.println(Utils.countOccurrences(null, 1)); // Expected output: 0
         System.out.println(Utils.countOccurrences(new int[]{5}, 5)); // Expected output: 1
         System.out.println(Utils.countOccurrences(new int[]{3, 3, 3}, 3)); // Expected output: 3
+    }
+
+
+    public static void StudentTestCases() {
+        Student ana = new Student("Ana", 1, 3.8);
+        Student bob = new Student("Bob", 2, 3.5);
+        Student anaj = new Student("Ana Jones", 1, 3.8);
+
+        System.out.println(ana.toString()); // Expected output: Ana (ID: 1, GPA: 3.8)
+        System.out.println(bob.toString()); // Expected output: Bob (ID: 2, GPA: 3.5)
+        System.out.println(ana.equals(bob)); // Expected output: false
+        System.out.println(ana.equals(anaj)); // Expected output: true
+    }
+
+    public static void main(String[] args) throws Exception {
+        //EdgeCases();
+        StudentTestCases();
     }
 }
