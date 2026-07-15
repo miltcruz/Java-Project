@@ -1,3 +1,8 @@
+import java.util.Scanner;
+
+import parts.Engine;
+import parts.Wheel;
+
 public class App {
 
     public static void EdgeCases() {
@@ -29,8 +34,52 @@ public class App {
         System.out.println(ana.equals(anaj)); // Expected output: true
     }
 
+    public static void CarTestCase() {
+        Scanner scanner = new Scanner(System.in);
+
+        try {
+            System.out.print("Enter engine type (diesel, gasoline, electric, hybrid): ");
+            String engineType = scanner.nextLine();
+            System.out.print("Enter engine horsepower: ");
+            int horsepower = Integer.parseInt(scanner.nextLine());
+
+            Engine engine = new Engine(engineType, horsepower);
+
+            System.out.print("Enter number of wheels: ");
+            int numWheels = Integer.parseInt(scanner.nextLine());
+            Wheel[] wheels = new Wheel[numWheels];
+
+            for (int i = 0; i < numWheels; i++) {
+                System.out.print("Enter size of wheel " + (i + 1) + ": ");
+                double size = Double.parseDouble(scanner.nextLine());
+                System.out.print("Enter pressure of wheel " + (i + 1) + ": ");
+                double pressure = Double.parseDouble(scanner.nextLine());
+                wheels[i] = new Wheel(size, pressure);
+            }
+
+            Car car = new Car();
+            car.setEngine(engine);
+            car.setWheels(wheels);
+
+            System.out.println(car.toString());
+        }
+        catch (IllegalArgumentException e) {
+            System.out.println("Invalid input: " + e.getMessage());
+        }
+        catch (ArrayIndexOutOfBoundsException e) {
+            System.out.println("Array index out of bounds: " + e.getMessage());
+        }
+        catch (Exception e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+        finally {
+            scanner.close();
+        }
+    }
+
     public static void main(String[] args) throws Exception {
         //EdgeCases();
-        StudentTestCases();
+        //StudentTestCases();
+        CarTestCase();
     }
 }
