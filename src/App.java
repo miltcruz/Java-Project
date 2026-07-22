@@ -47,17 +47,25 @@ public class App {
 
             System.out.print("Enter number of wheels: ");
             int numWheels = Integer.parseInt(scanner.nextLine());
+            // numWheels = 4; // Example of setting the number of wheels to 4
             Wheel[] wheels = new Wheel[numWheels];
-
-            for (int i = 0; i < numWheels; i++) {
-                System.out.print("Enter size of wheel " + (i + 1) + ": ");
+            Car car = new Car();
+            
+            for (int index = 0; index < numWheels; index++) {
+                // 0 < 4, 1 < 4, 2 < 4, 3 < 4, 4 < 4 (false) => loop ends
+                // index++ = index = index + 1
+                System.out.print("Enter size of wheel " + (index + 1) + ": ");
                 double size = Double.parseDouble(scanner.nextLine());
-                System.out.print("Enter pressure of wheel " + (i + 1) + ": ");
+                System.out.print("Enter pressure of wheel " + (index + 1) + ": ");
                 double pressure = Double.parseDouble(scanner.nextLine());
-                wheels[i] = new Wheel(size, pressure);
+                
+                //wheels[0] = new Wheel(16.0, 32.0); // Example of setting the first wheel
+                //wheels[1] = new Wheel(17.0, 30.0); // Example of setting the second wheel
+                //wheels[2] = new Wheel(18.0, 28.0); // Example of setting the third wheel
+                //wheels[3] = new Wheel(19.0, 26.0); // Example of setting the fourth wheel
+                wheels[index] = new Wheel(size, pressure);
             }
 
-            Car car = new Car();
             car.setEngine(engine);
             car.setWheels(wheels);
 
