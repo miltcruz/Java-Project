@@ -12,16 +12,18 @@ public class Engine {
     }
     
     public void setType(String type) {
+        // Precondition: type must be one of the valid engine types
+        if (type == null || type.isEmpty()) {
+            throw new IllegalArgumentException("Invalid engine type");
+        }
+
         //trim and then to lower case to ensure case insensitivity and remove leading/trailing spaces
         type = type.trim().toLowerCase();
 
-        // Precondition: type must be one of the valid engine types
-        if (type == null || 
-            type == "" ||
-            type != "diesel" ||
-            type != "gasoline" || 
-            type != "electric" || 
-            type != "hybrid") {
+        if (!type.equals("diesel") &&
+            !type.equals("gasoline") &&
+            !type.equals("electric") &&
+            !type.equals("hybrid")) {
             throw new IllegalArgumentException("Invalid engine type");
         }
 
