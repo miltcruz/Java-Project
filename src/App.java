@@ -1,5 +1,9 @@
+import java.util.ArrayList;
 import java.util.Scanner;
 
+import accounts.Account;
+import accounts.CheckingAccount;
+import accounts.SavingsAccount;
 import parts.Engine;
 import parts.Wheel;
 
@@ -85,9 +89,43 @@ public class App {
         }
     }
 
+    public static void AccountTestCases() {
+        // Create a CheckingAccount with valid parameters
+        Account savings = new SavingsAccount("Angie Saver", 500, 3);
+        Account checking = new CheckingAccount("Mike Checker", 300, 1.50, 100);
+
+        ArrayList<Account> accounts = new ArrayList<>();
+        accounts.add(savings);
+        accounts.add(checking);
+
+        System.out.println("Polymorphic deposits and withdrawals:");
+        for (Account account : accounts) {
+            System.out.println("Starting: " + account.toString());
+            account.deposit(200);
+            try {
+                account.withdraw(150);
+            } catch (Exception e) {
+                System.out.println("Withdrawal blocked for account: " + e.getMessage());
+            }
+            System.out.println("Ending: " + account);
+        }
+
+        SavingsAccount limitDemo = new SavingsAccount("Taylor Limit", 1200, 5);
+        System.out.println("\nWithdrawal limit demo for: " + limitDemo);
+        for (int i = 0; i < 6; i++) {
+            try {
+                limitDemo.withdraw(50);
+                System.out.println("Withdrawal " + (i + 1) + " succeeded. Current: " + limitDemo);
+            } catch (Exception e) {
+                System.out.println("Withdrawal " + (i + 1) + " blocked: " + e.getMessage());
+            }
+        }
+    }
+
     public static void main(String[] args) throws Exception {
         //EdgeCases();
         //StudentTestCases();
-        CarTestCase();
+        //CarTestCase();
+        AccountTestCases();
     }
 }
